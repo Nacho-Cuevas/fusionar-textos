@@ -15,7 +15,7 @@ if (Test-Path $Ext) { $lines.Add('[OK] Existe la carpeta de la extensión') } el
 foreach ($item in $Required) {
   if (Test-Path (Join-Path $Ext $item)) { $lines.Add("[OK] $item") } else { $lines.Add("[FALTA] $item") }
 }
-foreach ($runtime in @('11.0','12.0')) {
+foreach ($runtime in @('11','12')) {
   $key = "HKCU:\Software\Adobe\CSXS.$runtime"
   $value = (Get-ItemProperty -Path $key -Name PlayerDebugMode -ErrorAction SilentlyContinue).PlayerDebugMode
   $lines.Add("CSXS.$runtime PlayerDebugMode: $(if ($null -eq $value) {'no configurado'} else {$value})")
