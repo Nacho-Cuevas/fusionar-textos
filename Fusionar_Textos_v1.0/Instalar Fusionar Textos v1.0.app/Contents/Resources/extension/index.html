@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fusionar Textos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="brand-header">
+    <div class="brand-mark" aria-hidden="true">F</div>
+    <div class="brand-copy">
+      <div class="brand-name">FUSIONAR TEXTOS</div>
+      <div class="brand-subtitle">Una herramienta de Nacho Cuevas y ChatGPT</div>
+    </div>
+    <div class="version">v1.0</div>
+  </header>
+
+  <main class="panel">
+    <section class="intro">
+      <p class="eyebrow">HERRAMIENTA PARA ILLUSTRATOR</p>
+      <h1>Fusionar textos</h1>
+      <p class="description">Une varios cuadros de texto seleccionados en un único cuadro editable.</p>
+    </section>
+
+    <section class="selection-card">
+      <div>
+        <div class="field-label">CUADROS DE TEXTO DETECTADOS</div>
+        <div class="counter"><span id="textCount">0</span><span class="counter-unit">cuadros</span></div>
+      </div>
+      <button id="refreshButton" class="icon-button" type="button" title="Actualizar selección" aria-label="Actualizar selección">↻</button>
+    </section>
+
+    <section class="separator-section">
+      <div class="section-heading">SEPARADOR ENTRE CUADROS</div>
+      <div class="separator-buttons" role="group" aria-label="Tipo de separador">
+        <button class="separator-button" type="button" data-separator="none" aria-pressed="false">Ninguna</button>
+        <button class="separator-button active" type="button" data-separator="space" aria-pressed="true">Espacio</button>
+        <button class="separator-button" type="button" data-separator="comma" aria-pressed="false">Coma</button>
+        <button class="separator-button" type="button" data-separator="semicolon" aria-pressed="false">Punto y coma</button>
+        <button class="separator-button" type="button" data-separator="newline" aria-pressed="false">Salto de línea</button>
+        <button class="separator-button" type="button" data-separator="tab" aria-pressed="false">Tabulación</button>
+      </div>
+    </section>
+
+    <section id="positionModeSection" class="separator-section" hidden>
+      <div class="section-heading">UBICACIÓN DEL RESULTADO</div>
+      <label class="check-row position-preserve-row">
+        <input id="keepOriginalPositions" type="checkbox">
+        <span class="custom-check"></span>
+        <span>Conservar la ubicación original de las cajas de texto</span>
+      </label>
+      <div id="positionOptions" class="mode-options" hidden>
+        <label class="mode-option">
+          <input type="radio" name="positionMode" value="first" checked>
+          <span><strong>Tomar la posición de la primera caja</strong><small>El resultado comienza en la posición de la primera caja según el orden de fusión.</small></span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="positionMode" value="preserve">
+          <span><strong>Conservar la posición visual de cada texto</strong><small>Intenta mantener la distribución original de todos los fragmentos dentro de la nueva caja.</small></span>
+        </label>
+        <p class="option-note">La segunda modalidad es una aproximación técnica y puede requerir pequeños ajustes manuales.</p>
+      </div>
+      <p id="newLayoutNote" class="option-note">Desactivado: se creará una composición nueva, usando el separador y la alineación seleccionados.</p>
+    </section>
+
+    <section class="separator-section">
+      <div class="section-heading">ALINEACIÓN DEL TEXTO</div>
+      <div class="alignment-buttons" role="group" aria-label="Alineación del párrafo">
+        <button class="alignment-button active" type="button" data-align="left" aria-label="Alinear a la izquierda" aria-pressed="true"><span class="align-glyph align-left"></span></button>
+        <button class="alignment-button" type="button" data-align="center" aria-label="Centrar" aria-pressed="false"><span class="align-glyph align-center"></span></button>
+        <button class="alignment-button" type="button" data-align="right" aria-label="Alinear a la derecha" aria-pressed="false"><span class="align-glyph align-right"></span></button>
+        <button class="alignment-button" type="button" data-align="justify" aria-label="Justificar todas las líneas" aria-pressed="false"><span class="align-glyph align-justify"></span></button>
+      </div>
+      <p id="alignmentNote" class="option-note">La alineación se aplica a los párrafos de la nueva caja de texto. En «Conservar posiciones visuales» se prioriza la posición original y se fuerza la alineación izquierda.</p>
+    </section>
+
+    <section class="options">
+      <div class="section-heading">OPCIONES DE LIMPIEZA Y FORMATO</div>
+      <label class="check-row">
+        <input id="cleanSpaces" type="checkbox" checked>
+        <span class="custom-check"></span>
+        <span>Limpiar espacios duplicados</span>
+      </label>
+      <label class="check-row">
+        <input id="removeLineBreaks" type="checkbox" checked>
+        <span class="custom-check"></span>
+        <span>Eliminar saltos de línea</span>
+      </label>
+      <label class="check-row">
+        <input id="preserveFormatting" type="checkbox" checked>
+        <span class="custom-check"></span>
+        <span>Mantener los formatos individuales de cada cuadro</span>
+      </label>
+      <p class="option-note">Conserva los atributos tipográficos de carácter, como fuente, tamaño, estilo y color. Algunos ajustes de párrafo o efectos especiales pueden requerir revisión.</p>
+      <label id="removeOriginalsRow" class="check-row check-row-muted">
+        <input id="removeOriginals" type="checkbox">
+        <span class="custom-check"></span>
+        <span>Eliminar cuadros originales después de insertar</span>
+      </label>
+    </section>
+
+    <section class="preview-section">
+      <div class="preview-heading">
+        <div class="section-heading">VISTA PREVIA DEL RESULTADO</div>
+        <span id="previewState" class="state-pill">Pendiente</span>
+      </div>
+      <button id="mergeButton" class="button button-primary preview-merge-button" type="button">
+        <span class="button-symbol">⇄</span> Fusionar textos
+      </button>
+      <textarea id="previewText" readonly spellcheck="false"
+        placeholder="El texto fusionado aparecerá aquí cuando pulses «Fusionar textos»."></textarea>
+      <div class="preview-footnote">El orden se determina por la posición de los cuadros en la mesa de trabajo. El separador elegido se aplica entre cada cuadro. La alineación se aplica al resultado.</div>
+    </section>
+
+    <button id="insertButton" class="button button-secondary" type="button" disabled>
+      Insertar texto
+    </button>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+      <span class="status-dot"></span>
+      <span id="statusText">Selecciona dos o más cuadros de texto para comenzar.</span>
+    </div>
+
+    <footer class="footer">
+      <span>FUSIONAR TEXTOS</span>
+      <span>Adobe Illustrator · Extensión CEP</span>
+    </footer>
+  </main>
+  <div id="originalsDialog" class="dialog-backdrop" hidden aria-hidden="true">
+    <section class="decision-dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
+      <div class="dialog-mark" aria-hidden="true">!</div>
+      <h2 id="dialogTitle">Conservar formatos individuales</h2>
+      <p id="dialogDescription">Se creará una nueva caja de texto con el resultado fusionado. ¿Qué quieres hacer con las cajas de texto originales?</p>
+      <div class="dialog-actions">
+        <button id="keepOriginalsButton" class="button button-secondary" type="button">Mantener originales</button>
+        <button id="deleteOriginalsButton" class="button button-danger" type="button">Eliminar originales</button>
+        <button id="cancelInsertButton" class="dialog-cancel" type="button">Cancelar</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

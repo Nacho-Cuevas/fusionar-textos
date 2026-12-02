@@ -57,20 +57,24 @@ Este entorno de generación no ejecuta Illustrator. Antes de distribuir
 internamente, hay que probar el manifiesto y el runtime CEP en la versión
 exacta de Illustrator 2027 instalada en la empresa.
 
+
 ## Funciones añadidas en v1.1.0
 - El separador se selecciona en el panel y se aplica entre los cuadros ordenados.
 - La conservación de formato copia atributos de carácter por posición de origen, incluidos fuente, tamaño, interlineado, tracking, escalas, desplazamiento de línea base, subrayado, tachado, relleno y trazo, cuando Illustrator permite asignarlos.
 - La conservación de formato no garantiza reproducir atributos de párrafo, estilos de objeto, efectos de apariencia, transparencias ni ajustes especiales de texto. Revisar visualmente el resultado antes de producción.
 - El mapeo de caracteres se calcula junto con la normalización de espacios para mantener la correspondencia con los caracteres originales.
 
+
 ## Diálogo de originales (v1.1.1)
 Cuando `preserveFormatting` está activado, la interfaz muestra un diálogo antes de insertar. El usuario puede mantener originales, eliminarlos o cancelar. La decisión se pasa a `engine.insert(removeOriginals)`; no se elimina ningún original antes de que el nuevo TextFrame se haya creado. La casilla secundaria de eliminación se oculta mientras se conserva el formato.
+
 
 ## Corrección de trazo (v1.1.2)
 La copia de atributos ya no transfiere strokeColor, strokeWeight ni
 overprintStroke dentro del bucle genérico. Se inicializa cada carácter de
 destino con NoColor y peso 0; si el carácter de origen expone un color de
 trazo distinto de NoColor, se copian entonces sus atributos de trazo.
+
 
 ## Funciones añadidas en v1.2.1
 - Separador «Ninguna»: concatena el contenido de los cuadros sin insertar caracteres entre ellos.

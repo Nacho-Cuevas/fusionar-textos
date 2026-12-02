@@ -1,0 +1,42 @@
+#!/bin/bash
+set -e
+APP_RESOURCES="$(cd "$(dirname "$0")/../Resources" && pwd)"
+SOURCE_DIR="$APP_RESOURCES/extension"
+EXTENSION_ID="com.nachocuevas.fusionartextos"
+TARGET_ROOT="$HOME/Library/Application Support/Adobe/CEP/extensions"
+TARGET_DIR="$TARGET_ROOT/$EXTENSION_ID"
+BACKUP_DIR=""
+show_dialog() {
+  /usr/bin/osascript -e 'on run argv' -e 'display dialog (item 1 of argv) with title "Fusionar Textos v1.0 · Instalador" buttons {"Aceptar"} default button "Aceptar" with icon note' -e 'end run' "$1" >/dev/null
+}
+show_error() {
+  /usr/bin/osascript -e 'on run argv' -e 'display dialog (item 1 of argv) with title "Fusionar Textos · Error" buttons {"Aceptar"} default button "Aceptar" with icon stop' -e 'end run' "$1" >/dev/null
+}
+if [ ! -f "$SOURCE_DIR/CSXS/manifest.xml" ]; then
+  show_error "No se encuentra el contenido de la extensión. Vuelve a descomprimir el paquete completo."
+  exit 1
+fi
+CHOICE=$(/usr/bin/osascript -e 'button returned of (display dialog "Se instalará Fusionar Textos en esta cuenta de macOS. No necesitas permisos de administrador. Cierra Illustrator antes de continuar." with title "Fusionar Textos v1.0 · Instalador" buttons {"Cancelar", "Instalar"} default button "Instalar")')
+if [ "$CHOICE" != "Instalar" ]; then
+  exit 0
+fi
+mkdir -p "$TARGET_ROOT"
+if [ -d "$TARGET_DIR" ]; then
+  BACKUP_DIR="$TARGET_DIR.backup.$(date +%Y%m%d-%H%M%S)"
+  mv "$TARGET_DIR" "$BACKUP_DIR"
+fi
+mkdir -p "$TARGET_DIR"
+ ditto "$SOURCE_DIR/CSXS" "$TARGET_DIR/CSXS"
+ ditto "$SOURCE_DIR/host" "$TARGET_DIR/host"
+ ditto "$SOURCE_DIR/js" "$TARGET_DIR/js"
+ ditto "$SOURCE_DIR/css" "$TARGET_DIR/css"
+ cp "$SOURCE_DIR/index.html" "$TARGET_DIR/index.html"
+ /usr/bin/defaults write com.adobe.CSXS.11 PlayerDebugMode -string "1" 2>/dev/null || true
+ /usr/bin/defaults write com.adobe.CSXS.12 PlayerDebugMode -string "1" 2>/dev/null || true
+MSG="Instalación completada.
+
+Abre Illustrator y busca Fusionar Textos en Ventana > Extensiones."
+if [ -n "$BACKUP_DIR" ]; then MSG="$MSG
+
+La instalación anterior se ha guardado como copia de seguridad."; fi
+show_dialog "$MSG"

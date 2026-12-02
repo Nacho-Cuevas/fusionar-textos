@@ -120,6 +120,7 @@ index.html              Interfaz HTML
 install.command         Instalador por usuario para macOS
 uninstall.command       Desinstalador
 
+
 ## Novedades v1.1.1
 Al conservar los formatos, el panel pregunta en cada inserción si se
 eliminan o mantienen las cajas originales, y permite cancelar.
@@ -127,11 +128,13 @@ eliminan o mantienen las cajas originales, y permite cancelar.
 ## Novedades v1.1.0
 El panel incorpora botones para elegir el separador entre cuadros y una casilla para conservar los atributos tipográficos de carácter. Tras cambiar cualquiera de estas opciones, pulsa de nuevo «Fusionar textos» para actualizar la vista previa.
 
+
 ## Novedades v1.1.2
 Se corrige la transferencia del atributo de trazo al conservar formatos:
 los caracteres sin trazo en los originales se mantienen sin trazo en el
 texto fusionado. Solo se copia el trazo cuando el carácter de origen tiene
 un color de trazo real.
+
 
 ## Novedades de esta entrega (versión interna 1.2.2)
 - Nuevo separador «Ninguna».
@@ -140,10 +143,12 @@ un color de trazo real.
 - Nota: conservar posiciones visuales dentro de una única caja es una aproximación basada en tracking y desplazamiento de línea base. Las métricas tipográficas pueden producir diferencias; revisa el resultado en Illustrator.
 - En el modo de conservación de posiciones se fuerza alineación izquierda para no alterar los desplazamientos relativos.
 
+
 ## Ajuste final de usabilidad
 - El botón «Fusionar textos» se sitúa inmediatamente encima del área de previsualización.
 - El botón «Insertar texto» queda inmediatamente debajo de la previsualización.
 - La versión visible para los usuarios es v1.0; la versión técnica interna del paquete CEP es 1.2.2.
+
 
 IDENTIDAD Y CONVIVENCIA
 -----------------------
