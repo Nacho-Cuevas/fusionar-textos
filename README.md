@@ -42,7 +42,7 @@ El código fuente se extrajo directamente del ZIP oficial de la Release v1.0. El
 - SHA-256 del ZIP macOS v1.0: `33078f0a122f39ef7e5b561c1bd2ef9ab0ebbe86243267ad16c4e92e384fac45`
 - [Comprobaciones SHA-256 de los archivos del código fuente macOS](./SOURCE_CHECKSUMS.sha256)
 
-SHA-256 del ZIP experimental Windows v1.1: `7634a78ece4936e72bcf48d1929eb1e4947b6e7b37a51cea82b834a203359841`.
+SHA-256 del ZIP Windows adjunto inicialmente a la Release v1.1: `7634a78ece4936e72bcf48d1929eb1e4947b6e7b37a51cea82b834a203359841`. El diagnóstico del código fuente se ha ampliado posteriormente para recopilar registros CEP; el ZIP de descarga debe regenerarse para incluir esa mejora.
 
 ## Tecnología y compatibilidad
 
