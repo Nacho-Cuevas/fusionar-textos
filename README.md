@@ -6,11 +6,11 @@ Extensión independiente para Adobe Illustrator que permite fusionar varias caja
 
 ## Descarga e instalación
 
-La descarga oficial para instalar la extensión está disponible en [Releases](https://github.com/Nacho-Cuevas/fusionar-textos/releases).
+La versión pública disponible actualmente es la **v1.0 para macOS**, probada y funcionando correctamente en el entorno indicado en esta documentación. La descarga oficial está disponible en [Releases](https://github.com/Nacho-Cuevas/fusionar-textos/releases).
 
-Descarga el ZIP de la versión correspondiente, descomprímelo y sigue las instrucciones incluidas en el paquete. No utilices los archivos sueltos del repositorio como instalador.
+[Descargar Fusionar Textos v1.0 para macOS](https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip)
 
-[Descargar Fusionar Textos v1.0](https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip)
+**Windows:** estamos preparando una versión experimental para solicitar pruebas de la comunidad. Todavía no hay un paquete de Windows publicado ni se ha validado su funcionamiento en un equipo real. No descargues ni instales archivos de macOS en Windows.
 
 ## Código fuente
 
@@ -40,10 +40,10 @@ El código fuente se ha extraído directamente del ZIP oficial de la Release v1.
 - Extensión CEP para Adobe Illustrator.
 - Interfaz: HTML, CSS y JavaScript.
 - Motor de Illustrator: ExtendScript (JSX).
-- Paquete de instalación: macOS.
-- Desarrollado y probado en el entorno de Adobe Illustrator 2027 indicado en la documentación.
+- **macOS:** paquete disponible, probado y funcionando correctamente en Adobe Illustrator 2027.
+- **Windows:** adaptación en preparación; todavía no existe un instalador publicado ni pruebas de funcionamiento en un equipo Windows real.
 
-La compatibilidad con otras versiones de Illustrator y otros sistemas debe comprobarse antes de su uso.
+Cuando publiquemos el paquete experimental para Windows, indicaremos expresamente que está pendiente de validación y pediremos a la comunidad que comparta sus resultados. La compatibilidad con otras versiones de Illustrator y otros entornos debe comprobarse antes de su uso.
 
 ## Licencia
 
