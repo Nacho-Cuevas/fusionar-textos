@@ -13,9 +13,11 @@ La **v1.0 para macOS** está probada y funcionando correctamente. Se mantiene di
 La **[Release v1.1 Multiplataforma ya está publicada](https://github.com/Nacho-Cuevas/fusionar-textos/releases/tag/v1.1)** e incluye dos paquetes:
 
 - **macOS:** el mismo ZIP original de la v1.0, sin reconstruir ni modificar.
-- **Windows:** paquete experimental con instalador, desinstalador y diagnóstico. Ya se ha generado y comprobado su estructura, pero todavía NO se ha probado en un equipo Windows real.
+- **Windows:** paquete experimental con instalador, desinstalador, extensión CEP y herramienta de diagnóstico que recopila los registros CEP de Illustrator disponibles.
 
-La v1.0 seguirá disponible en todo momento. No descargues ni instales el paquete de macOS en Windows.
+La versión de Windows se ha generado y comprobado estructuralmente, pero todavía **NO se ha probado en un equipo Windows real**. Se publica para solicitar colaboración y pruebas de la comunidad; no debe considerarse una versión estable.
+
+La v1.0 para macOS seguirá disponible en todo momento. No descargues ni instales el paquete de macOS en Windows.
 
 Consulta las [notas de la Release v1.1](./RELEASE_NOTES_v1.1.md) y las [instrucciones específicas de Windows](./Fusionar_Textos_v1.1_Windows/README_WINDOWS.md).
 
@@ -42,15 +44,19 @@ El código fuente se extrajo directamente del ZIP oficial de la Release v1.0. El
 - SHA-256 del ZIP macOS v1.0: `33078f0a122f39ef7e5b561c1bd2ef9ab0ebbe86243267ad16c4e92e384fac45`
 - [Comprobaciones SHA-256 de los archivos del código fuente macOS](./SOURCE_CHECKSUMS.sha256)
 
-SHA-256 del ZIP Windows adjunto inicialmente a la Release v1.1: `7634a78ece4936e72bcf48d1929eb1e4947b6e7b37a51cea82b834a203359841`. El diagnóstico del código fuente se ha ampliado posteriormente para recopilar registros CEP; el ZIP de descarga debe regenerarse para incluir esa mejora.
+**ZIP Windows v1.1 experimental:** `Fusionar_Textos_v1.1_Windows_CEP_EXPERIMENTAL_REGENERADO.zip`
+
+SHA-256: `5fc21e0e518e00c4e31a427f68b1103178019792734881c639581d66e9583208`
+
+Este es el paquete regenerado que incorpora la mejora del diagnóstico y que está adjunto a la Release v1.1. La comprobación estructural no sustituye las pruebas de instalación y funcionamiento en un equipo Windows real.
 
 ## Tecnología y compatibilidad
 
 - Extensión CEP para Adobe Illustrator.
 - Interfaz: HTML, CSS y JavaScript.
 - Motor de Illustrator: ExtendScript (JSX).
-- **macOS:** versión v1.0 disponible, probada y funcionando correctamente en Adobe Illustrator 2027.
-- **Windows:** paquete experimental generado; pendiente de pruebas de instalación y funcionamiento en un equipo real.
+- **macOS:** versión v1.0 disponible, probada y funcionando correctamente en Adobe Illustrator 2027 (v31.0).
+- **Windows:** paquete v1.1 experimental generado; pendiente de pruebas de instalación y funcionamiento en un equipo real.
 
 La compatibilidad con otras versiones de Illustrator y otros entornos debe comprobarse antes de su uso.
 
