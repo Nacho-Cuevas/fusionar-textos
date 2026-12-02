@@ -2,6 +2,9 @@ name: Build experimental Windows package
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'windows-package.trigger'
 
 permissions:
   contents: read
@@ -25,8 +28,8 @@ jobs:
             Copy-Item -Path (Join-Path $source $item) -Destination $extension -Recurse
           }
           Copy-Item -Path (Join-Path $source 'index.html') -Destination $extension
-          if (-not (Test-Path (Join-Path $extension 'CSXS\manifest.xml'))) { throw 'CEP manifest missing' }
-          if (-not (Test-Path (Join-Path $extension 'host\FusionarTextos.jsx'))) { throw 'ExtendScript engine missing' }
+          if (-not (Test-Path (Join-Path $extension 'CSXS\\manifest.xml'))) { throw 'CEP manifest missing' }
+          if (-not (Test-Path (Join-Path $extension 'host\\FusionarTextos.jsx'))) { throw 'ExtendScript engine missing' }
           Compress-Archive -Path $package -DestinationPath 'Fusionar_Textos_v1.1_Windows_CEP_EXPERIMENTAL.zip' -Force
 
       - name: Upload package artifact
