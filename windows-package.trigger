@@ -1,1 +1,1 @@
-Build experimental Windows package for the v1.1 multiplatform release.
+Rebuild Windows experimental ZIP including the enhanced CEP log collection diagnostic.
