@@ -1,0 +1,37 @@
+name: Build experimental Windows package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble CEP extension
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = 'Fusionar_Textos_v1.1_Windows'
+          $extension = Join-Path $package 'Extension'
+          New-Item -ItemType Directory -Force -Path $extension | Out-Null
+          $source = 'Fusionar_Textos_v1.0'
+          foreach ($item in @('CSXS','host','js','css')) {
+            Copy-Item -Path (Join-Path $source $item) -Destination $extension -Recurse
+          }
+          Copy-Item -Path (Join-Path $source 'index.html') -Destination $extension
+          if (-not (Test-Path (Join-Path $extension 'CSXS\manifest.xml'))) { throw 'CEP manifest missing' }
+          if (-not (Test-Path (Join-Path $extension 'host\FusionarTextos.jsx'))) { throw 'ExtendScript engine missing' }
+          Compress-Archive -Path $package -DestinationPath 'Fusionar_Textos_v1.1_Windows_CEP_EXPERIMENTAL.zip' -Force
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fusionar_Textos_v1.1_Windows_CEP_EXPERIMENTAL
+          path: Fusionar_Textos_v1.1_Windows_CEP_EXPERIMENTAL.zip
+          if-no-files-found: error
