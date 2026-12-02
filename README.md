@@ -4,17 +4,36 @@ Extensión independiente para Adobe Illustrator que permite fusionar varias caja
 
 **Una herramienta de Nacho Cuevas y ChatGPT.**
 
-## Estado del proyecto
+## Descarga e instalación
 
-Versión inicial del repositorio. La extensión está desarrollada como complemento CEP para Adobe Illustrator en macOS, con interfaz HTML/CSS/JavaScript y lógica ExtendScript.
+La descarga oficial para instalar la extensión se publicará en [Releases](https://github.com/Nacho-Cuevas/fusionar-textos/releases).
 
-## Instalación
+Descarga el ZIP de la versión correspondiente, descomprímelo y sigue las instrucciones incluidas en el paquete. No utilices los archivos sueltos del repositorio como instalador.
 
-Consulta las instrucciones incluidas en el paquete de distribución para instalar la extensión en Adobe Illustrator.
+## Código fuente
 
-## Compatibilidad
+El código de la versión 1.0 se organiza en la carpeta [Fusionar_Textos_v1.0](./Fusionar_Textos_v1.0/).
 
-Desarrollado para Adobe Illustrator 2027 en macOS. La compatibilidad con otras versiones y sistemas debe comprobarse antes de su uso.
+| Carpeta o archivo | Contenido |
+|---|---|
+| [CSXS](./Fusionar_Textos_v1.0/CSXS/) | Manifiesto de registro de la extensión CEP |
+| [css](./Fusionar_Textos_v1.0/css/) | Estilos visuales del panel |
+| [js](./Fusionar_Textos_v1.0/js/) | Lógica de la interfaz y comunicación con Illustrator |
+| [index.html](./Fusionar_Textos_v1.0/index.html) | Estructura de la interfaz |
+| [README técnico](./Fusionar_Textos_v1.0/README_TECNICO.md) | Notas técnicas del proyecto |
+| [Historial de cambios](./Fusionar_Textos_v1.0/CHANGELOG.md) | Cambios de la versión |
+
+El motor ExtendScript de Illustrator (host/FusionarTextos.jsx) también debe formar parte del código fuente. Antes de considerar el repositorio como una copia íntegra y reproducible del ZIP distribuido, se debe verificar que dicho archivo y el resto de los recursos coincidan exactamente con el paquete oficial.
+
+## Tecnología y compatibilidad
+
+- Extensión CEP para Adobe Illustrator.
+- Interfaz: HTML, CSS y JavaScript.
+- Motor de Illustrator: ExtendScript (JSX).
+- Paquete de instalación: macOS.
+- Desarrollado y probado en el entorno de Adobe Illustrator 2027 indicado en la documentación.
+
+La compatibilidad con otras versiones de Illustrator y otros sistemas debe comprobarse antes de su uso.
 
 ## Licencia
 
