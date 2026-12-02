@@ -35,7 +35,7 @@ SHA-256: `33078f0a122f39ef7e5b561c1bd2ef9ab0ebbe86243267ad16c4e92e384fac45`
 
 SHA-256: `7634a78ece4936e72bcf48d1929eb1e4947b6e7b37a51cea82b834a203359841`
 
-El ZIP de Windows se ha generado en GitHub Actions y se ha comprobado que el archivo comprimido se puede abrir y que contiene los 12 archivos previstos, incluidos los tres pares de scripts BAT/PowerShell y los componentes CEP requeridos. Esta comprobación no sustituye las pruebas de instalación y funcionamiento en Windows.
+El paquete Windows que se adjuntó inicialmente se generó en GitHub Actions y se comprobó estructuralmente. **Después de publicar la Release v1.1 se ha mejorado el diagnóstico en el código fuente para recopilar los registros CEP de Illustrator.** La descarga ZIP adjunta a la Release debe regenerarse para incorporar esta mejora; hasta entonces, la mejora está disponible en el código fuente de esta rama. Esta comprobación no sustituye las pruebas de instalación y funcionamiento en Windows.
 
 ## Créditos y licencia
 
