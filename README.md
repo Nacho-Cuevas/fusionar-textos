@@ -10,7 +10,7 @@ La **v1.0 para macOS** está probada y funcionando correctamente. Se mantiene di
 
 [Descargar Fusionar Textos v1.0 para macOS](https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip)
 
-Estamos preparando la **Release v1.1 Multiplataforma**, que reunirá dos paquetes:
+La **Release v1.1 Multiplataforma ya está publicada** e incluye dos paquetes:
 
 - **macOS:** el mismo ZIP original de la v1.0, sin reconstruir ni modificar.
 - **Windows:** paquete experimental con instalador, desinstalador y diagnóstico. Ya se ha generado y comprobado su estructura, pero todavía NO se ha probado en un equipo Windows real.
