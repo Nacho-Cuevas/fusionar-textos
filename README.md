@@ -6,9 +6,11 @@ Extensión independiente para Adobe Illustrator que permite fusionar varias caja
 
 ## Descarga e instalación
 
-La descarga oficial para instalar la extensión se publicará en [Releases](https://github.com/Nacho-Cuevas/fusionar-textos/releases).
+La descarga oficial para instalar la extensión está disponible en [Releases](https://github.com/Nacho-Cuevas/fusionar-textos/releases).
 
 Descarga el ZIP de la versión correspondiente, descomprímelo y sigue las instrucciones incluidas en el paquete. No utilices los archivos sueltos del repositorio como instalador.
+
+[Descargar Fusionar Textos v1.0](https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip)
 
 ## Código fuente
 
@@ -37,4 +39,12 @@ La compatibilidad con otras versiones de Illustrator y otros sistemas debe compr
 
 ## Licencia
 
-Pendiente de definir.
+Este proyecto se distribuye bajo la **Licencia MIT**. Esto permite utilizar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y vender copias del software, siempre que se incluya el aviso de copyright y el texto de permiso correspondiente.
+
+El software se proporciona "tal cual", sin garantías de ningún tipo. Consulta el texto completo en el archivo [LICENSE](./LICENSE).
+
+Copyright (c) 2026 Nacho Cuevas.
+
+## Créditos
+
+**Una herramienta de Nacho Cuevas y ChatGPT.**
