@@ -10,14 +10,14 @@ La **v1.0 para macOS** está probada y funcionando correctamente. Se mantiene di
 
 [Descargar Fusionar Textos v1.0 para macOS](https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip)
 
-La **Release v1.1 Multiplataforma ya está publicada** e incluye dos paquetes:
+La **[Release v1.1 Multiplataforma ya está publicada](https://github.com/Nacho-Cuevas/fusionar-textos/releases/tag/v1.1)** e incluye dos paquetes:
 
 - **macOS:** el mismo ZIP original de la v1.0, sin reconstruir ni modificar.
 - **Windows:** paquete experimental con instalador, desinstalador y diagnóstico. Ya se ha generado y comprobado su estructura, pero todavía NO se ha probado en un equipo Windows real.
 
 La v1.0 seguirá disponible en todo momento. No descargues ni instales el paquete de macOS en Windows.
 
-Consulta las [notas preparadas para la Release v1.1](./RELEASE_NOTES_v1.1.md) y las [instrucciones específicas de Windows](./Fusionar_Textos_v1.1_Windows/README_WINDOWS.md).
+Consulta las [notas de la Release v1.1](./RELEASE_NOTES_v1.1.md) y las [instrucciones específicas de Windows](./Fusionar_Textos_v1.1_Windows/README_WINDOWS.md).
 
 ## Código fuente
 
@@ -40,7 +40,7 @@ Los archivos dentro de la aplicación instaladora incluyen la copia de la extens
 El código fuente se extrajo directamente del ZIP oficial de la Release v1.0. El flujo de sincronización comprobó que el archivo descargado desde GitHub coincide con el SHA-256 esperado.
 
 - SHA-256 del ZIP macOS v1.0: `33078f0a122f39ef7e5b561c1bd2ef9ab0ebbe86243267ad16c4e92e384fac45`
-- [Comprobaciones SHA-256 de los archivos publicados](./SOURCE_CHECKSUMS.sha256)
+- [Comprobaciones SHA-256 de los archivos del código fuente macOS](./SOURCE_CHECKSUMS.sha256)
 
 SHA-256 del ZIP experimental Windows v1.1: `7634a78ece4936e72bcf48d1929eb1e4947b6e7b37a51cea82b834a203359841`.
 
