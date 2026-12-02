@@ -1,0 +1,59 @@
+name: Sincronizar código fuente desde la Release v1.0
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - source-sync.trigger
+
+permissions:
+  contents: write
+
+jobs:
+  sync-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descargar y verificar el ZIP oficial
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip"
+          EXPECTED="33078f0a122f39ef7e5b561c1bd2ef9ab0ebbe86243267ad16c4e92e384fac45"
+          curl --fail --location --retry 3 "$URL" --output /tmp/fusionar-textos-v1.0.zip
+          ACTUAL="$(sha256sum /tmp/fusionar-textos-v1.0.zip | awk '{print $1}')"
+          echo "SHA-256 obtenido: $ACTUAL"
+          test "$ACTUAL" = "$EXPECTED"
+
+      - name: Extraer y sustituir los archivos de la versión
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fusionar-source
+          unzip -q /tmp/fusionar-textos-v1.0.zip -d /tmp/fusionar-source
+          test -d /tmp/fusionar-source/Fusionar_Textos_v1.0
+          rm -rf Fusionar_Textos_v1.0
+          cp -a /tmp/fusionar-source/Fusionar_Textos_v1.0 ./Fusionar_Textos_v1.0
+          rm -f source-sync.trigger
+          find Fusionar_Textos_v1.0 -type f -print0 | sort -z | xargs -0 sha256sum > SOURCE_CHECKSUMS.sha256
+
+      - name: Publicar los archivos originales en main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Fusionar_Textos_v1.0 SOURCE_CHECKSUMS.sha256 source-sync.trigger
+          if git diff --cached --quiet; then
+            echo "No hay cambios que publicar."
+            exit 0
+          fi
+          git commit -m "Completar código fuente original de Fusionar Textos v1.0"
+          git push
