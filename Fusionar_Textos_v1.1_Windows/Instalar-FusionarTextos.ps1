@@ -22,7 +22,7 @@ if (-not (Test-Path (Join-Path $Target 'CSXS\manifest.xml'))) { throw 'La copia 
 
 # CEP no firmado: habilita el modo de depuración solo para el usuario actual.
 # No requiere privilegios de administrador.
-foreach ($runtime in @('11.0','12.0')) {
+foreach ($runtime in @('11','12')) {
   $key = "HKCU:\Software\Adobe\CSXS.$runtime"
   New-Item -Path $key -Force | Out-Null
   New-ItemProperty -Path $key -Name PlayerDebugMode -PropertyType String -Value '1' -Force | Out-Null
