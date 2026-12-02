@@ -56,3 +56,18 @@ Copyright (c) 2026 Nacho Cuevas.
 ## Créditos
 
 **Una herramienta de Nacho Cuevas y ChatGPT.**
+
+## Contribuir
+
+¿Has encontrado un error o tienes alguna idea para mejorar Fusionar Textos? ¡Tu colaboración es bienvenida!
+
+Puedes [abrir un *issue*](https://github.com/Nacho-Cuevas/fusionar-textos/issues) para informar de un problema o proponer una mejora, o enviar una [*pull request*](https://github.com/Nacho-Cuevas/fusionar-textos/pulls) con tus cambios.
+
+Para ayudarnos a revisar tu aportación, incluye cuando corresponda:
+
+- La versión de Adobe Illustrator que utilizas y tu sistema operativo.
+- Una descripción clara del problema o de la mejora que propones.
+- Los pasos necesarios para reproducir el problema.
+- Capturas de pantalla u otros archivos que puedan ayudar a entenderlo.
+
+¡Gracias por contribuir al proyecto!
