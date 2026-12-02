@@ -6,15 +6,22 @@ Extensión independiente para Adobe Illustrator que permite fusionar varias caja
 
 ## Descarga e instalación
 
-La versión pública disponible actualmente es la **v1.0 para macOS**, probada y funcionando correctamente en el entorno indicado en esta documentación. La descarga oficial está disponible en [Releases](https://github.com/Nacho-Cuevas/fusionar-textos/releases).
+La **v1.0 para macOS** está probada y funcionando correctamente. Se mantiene disponible como descarga independiente para quien prefiera utilizar únicamente esa versión.
 
 [Descargar Fusionar Textos v1.0 para macOS](https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip)
 
-**Windows:** estamos preparando una versión experimental para solicitar pruebas de la comunidad. Ya están publicados los scripts preliminares de [instalación, desinstalación y diagnóstico para Windows](./Fusionar_Textos_v1.1_Windows/README_WINDOWS.md), pero el paquete ZIP todavía debe generarse y validarse en un equipo real. No descargues ni instales archivos de macOS en Windows.
+Estamos preparando la **Release v1.1 Multiplataforma**, que reunirá dos paquetes:
+
+- **macOS:** el mismo ZIP original de la v1.0, sin reconstruir ni modificar.
+- **Windows:** paquete experimental con instalador, desinstalador y diagnóstico. Ya se ha generado y comprobado su estructura, pero todavía NO se ha probado en un equipo Windows real.
+
+La v1.0 seguirá disponible en todo momento. No descargues ni instales el paquete de macOS en Windows.
+
+Consulta las [notas preparadas para la Release v1.1](./RELEASE_NOTES_v1.1.md) y las [instrucciones específicas de Windows](./Fusionar_Textos_v1.1_Windows/README_WINDOWS.md).
 
 ## Código fuente
 
-El contenido completo del paquete v1.0 está publicado en [Fusionar_Textos_v1.0](./Fusionar_Textos_v1.0/). Incluye los archivos de la extensión, el motor ExtendScript, los instaladores y la documentación original del ZIP.
+El contenido completo del paquete macOS v1.0 está publicado en [Fusionar_Textos_v1.0](./Fusionar_Textos_v1.0/). Incluye los archivos de la extensión, el motor ExtendScript, los instaladores y la documentación original del ZIP.
 
 - [Manifiesto CEP](./Fusionar_Textos_v1.0/CSXS/manifest.xml)
 - [Interfaz HTML](./Fusionar_Textos_v1.0/index.html)
@@ -30,20 +37,22 @@ Los archivos dentro de la aplicación instaladora incluyen la copia de la extens
 
 ### Verificación de integridad
 
-El código fuente se ha extraído directamente del ZIP oficial de la Release v1.0. El flujo de sincronización comprobó que el archivo descargado desde GitHub coincide con el SHA-256 esperado antes de publicarlo.
+El código fuente se extrajo directamente del ZIP oficial de la Release v1.0. El flujo de sincronización comprobó que el archivo descargado desde GitHub coincide con el SHA-256 esperado.
 
-- SHA-256 del ZIP oficial: `33078f0a122f39ef7e5b561c1bd2ef9ab0ebbe86243267ad16c4e92e384fac45`
+- SHA-256 del ZIP macOS v1.0: `33078f0a122f39ef7e5b561c1bd2ef9ab0ebbe86243267ad16c4e92e384fac45`
 - [Comprobaciones SHA-256 de los archivos publicados](./SOURCE_CHECKSUMS.sha256)
+
+SHA-256 del ZIP experimental Windows v1.1: `7634a78ece4936e72bcf48d1929eb1e4947b6e7b37a51cea82b834a203359841`.
 
 ## Tecnología y compatibilidad
 
 - Extensión CEP para Adobe Illustrator.
 - Interfaz: HTML, CSS y JavaScript.
 - Motor de Illustrator: ExtendScript (JSX).
-- **macOS:** paquete disponible, probado y funcionando correctamente en Adobe Illustrator 2027.
-- **Windows:** adaptación en preparación; todavía no existe un instalador publicado ni pruebas de funcionamiento en un equipo Windows real.
+- **macOS:** versión v1.0 disponible, probada y funcionando correctamente en Adobe Illustrator 2027.
+- **Windows:** paquete experimental generado; pendiente de pruebas de instalación y funcionamiento en un equipo real.
 
-Cuando publiquemos el paquete experimental para Windows, indicaremos expresamente que está pendiente de validación y pediremos a la comunidad que comparta sus resultados. La compatibilidad con otras versiones de Illustrator y otros entornos debe comprobarse antes de su uso.
+La compatibilidad con otras versiones de Illustrator y otros entornos debe comprobarse antes de su uso.
 
 ## Licencia
 
