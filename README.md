@@ -10,7 +10,7 @@ La versión pública disponible actualmente es la **v1.0 para macOS**, probada y
 
 [Descargar Fusionar Textos v1.0 para macOS](https://github.com/Nacho-Cuevas/fusionar-textos/releases/download/v1.0/Fusionar_Textos_v1.0_macOS_CEP.zip)
 
-**Windows:** estamos preparando una versión experimental para solicitar pruebas de la comunidad. Todavía no hay un paquete de Windows publicado ni se ha validado su funcionamiento en un equipo real. No descargues ni instales archivos de macOS en Windows.
+**Windows:** estamos preparando una versión experimental para solicitar pruebas de la comunidad. Ya están publicados los scripts preliminares de [instalación, desinstalación y diagnóstico para Windows](./Fusionar_Textos_v1.1_Windows/README_WINDOWS.md), pero el paquete ZIP todavía debe generarse y validarse en un equipo real. No descargues ni instales archivos de macOS en Windows.
 
 ## Código fuente
 
